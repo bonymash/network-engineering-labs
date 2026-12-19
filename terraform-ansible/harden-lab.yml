@@ -1,0 +1,9 @@
+---
+- name: Set up a private lab directory
+  hosts: lab
+  tasks:
+    - name: Allow only the owner to access the directory
+      ansible.builtin.file:
+        path: "{{ ansible_facts['env']['HOME'] }}/ansible-security-lab"
+        state: directory
+        mode: '0700'

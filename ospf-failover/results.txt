@@ -1,0 +1,32 @@
+OSPF FAILOVER - OBSERVED PACKET TRACER RESULTS
+
+BEFORE - direct R1-R3 link up
+R1: both OSPF neighbors FULL.
+R3 loopback 10.255.3.3/32 via 10.0.13.2 on Gi0/1.
+OSPF administrative distance 110, cost 2. Ping 5/5.
+
+FIRST SHUTDOWN - backup unavailable
+R1 Gi0/1 shut. R2 remained FULL.
+R1#show ip route 10.255.3.3
+% Subnet not in table
+R1 ping to 10.255.3.3: 0/5.
+
+DIAGNOSIS AND FIX
+R3 ping to R2 (10.0.23.1): 5/5.
+R3#show ip ospf interface gigabitEthernet 0/0
+%OSPF: OSPF not enabled on GigabitEthernet0/0
+Added network 10.0.23.0 0.0.0.3 area 0 under router ospf 1 on R3.
+R3 then showed R2 (2.2.2.2) as FULL/DR.
+
+BACKUP PATH VERIFIED - direct link still shut
+R1 route to 10.255.3.3/32 via 10.0.12.2 on Gi0/0, cost 3.
+Ping 5/5.
+
+RESTORED - direct link up
+R1 again showed R3 (3.3.3.3) as FULL.
+R1 route to 10.255.3.3/32 via 10.0.13.2 on Gi0/1, cost 2.
+
+AUTOMATIC FAILOVER RETEST - direct link shut again
+No configuration changes on R2 or R3.
+R1 route to 10.255.3.3/32 via 10.0.12.2 on Gi0/0, cost 3.
+Ping 5/5.
