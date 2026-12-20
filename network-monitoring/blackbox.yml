@@ -1,0 +1,20 @@
+modules:
+  lab_http:
+    prober: http
+    timeout: 3s
+    http:
+      preferred_ip_protocol: ip4
+  lab_ping:
+    prober: icmp
+    timeout: 3s
+    icmp:
+      preferred_ip_protocol: ip4
+  lab_dns:
+    prober: dns
+    timeout: 3s
+    dns:
+      preferred_ip_protocol: ip4
+      query_name: example.com
+      query_type: A
+      recursion_desired: true
+      valid_rcodes: [NOERROR]
