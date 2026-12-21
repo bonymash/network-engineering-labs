@@ -39,3 +39,29 @@ prometheus --config.file=prometheus.yml --storage.tsdb.path=./data \
 Open Prometheus locally or via an SSH tunnel and query `probe_success{job="lab_probes"}`. Use the historical query above to check alert firing after recovery.
 
 **Scope:** All probes ran from the same VM. This validates local service monitoring and alert evaluation, not end-user reachability, external notification delivery, or production availability. A second monitoring host is the next upgrade.
+
+## Outage evidence
+
+### 1. Baseline
+
+HTTP, DNS and ICMP probes all returned 1 (healthy).
+
+![1. Baseline: HTTP, DNS and ICMP probes all returned 1 (healthy).](evidence/01-baseline.png)
+
+### 2. Simulated outage
+
+HTTP fell to 0; DNS and ICMP stayed at 1.
+
+![2. Simulated outage: HTTP fell to 0; DNS and ICMP stayed at 1.](evidence/02-outage.png)
+
+### 3. Alert confirmed
+
+Prometheus alert history confirms LabWebDown entered the firing state; notification delivery was not tested.
+
+![3. Alert confirmed: Prometheus alert history confirms LabWebDown entered the firing state; notification delivery was not tested.](evidence/03-alert.png)
+
+### 4. Recovery
+
+After the test web service restarted, HTTP returned to 1.
+
+![4. Recovery: After the test web service restarted, HTTP returned to 1.](evidence/04-recovery.png)
